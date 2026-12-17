@@ -1,0 +1,46 @@
+body { margin: 0; background: #F4F5F7; color: #15171C; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; letter-spacing: -0.01em; }
+
+.lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subject-design { --subject-color: #c4b478; --tint: #f2eee1; --tint-light: #f9f8f2; }
+.subject-economy { --subject-color: #c478c2; --tint: #f2e1f2; --tint-light: #f9f2f9; }
+.subject-sport { --subject-color: #78b5c4; --tint: #e1eff2; --tint-light: #f2f8f9; }
+
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-left: 5px solid var(--subject-color);
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, var(--tint) 0%, var(--tint-light) 45%, #FFFFFF 100%);
+}
+
+.lesson-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #E3E6EB;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--subject-color);
+  font-weight: 700;
+}
+
+.lesson-subject { font-weight: 600; }
+.lesson-meta { color: #5B6270; font-size: 13.5px; }
+
+.subject-curator { --subject-color: #c478a6; --tint: #f2e1ec; --tint-light: #f9f2f6; }
+.subject-safety { --subject-color: #b8c478; --tint: #f0f2e1; --tint-light: #f8f9f2; }
+.subject-web { --subject-color: #c49478; --tint: #f2e8e1; --tint-light: #f9f5f2; }
+.subject-english { --subject-color: #c49378; --tint: #f2e8e1; --tint-light: #f9f5f2; }
+.subject-practice { --subject-color: #c4787c; --tint: #f2e1e2; --tint-light: #f9f2f2; }

@@ -1,24 +1,46 @@
-/* Шаг 07 · fetch + состояния. Контракт — в README.md (там же каркас loadSchedule).
- * Рендер карточек перенеси из шага 4/5. */
+const DATA_URL = '../../data/schedule.json';
+const statusEl = document.getElementById('status');
+const retryEl = document.getElementById('retry');
+const appEl = document.getElementById('app');
+let lastUrl = DATA_URL;
 
-var DATA_URL = '../../data/schedule.json';
-var lastUrl = DATA_URL;
-var statusEl = document.getElementById('status');
-var retryEl = document.getElementById('retry');
-var appEl = document.getElementById('app');
+function cardHtml(lesson) {
+  const room = lesson.room === null ? 'Дистант' : 'ауд. ' + lesson.room;
+
+  return '<div class="lesson-card" style="--subject-color:' + lesson.color + '">' +
+    '<span class="lesson-num">' + lesson.badge + '</span>' +
+    '<div>' +
+      '<div class="lesson-subject">' + lesson.subject + '</div>' +
+      '<div class="lesson-meta">' + lesson.start + '–' + lesson.end + ' · ' + lesson.teacher + ' · ' + room + '</div>' +
+    '</div>' +
+  '</div>';
+}
 
 async function loadSchedule(url) {
   lastUrl = url;
-  // TODO 1: статус «Загрузка…», скрыть retry, очистить #app
-  // TODO 2: fetch(url); если !response.ok → throw new Error('HTTP ' + response.status)
-  // TODO 3: var data = await response.json();
-  // TODO 4: пусто (data.days пуст или во всех днях lessons пусты) → статус «Пар нет», выход
-  // TODO 5: успех → отрисуй понедельник в #app (.lesson-card, .lesson-num), статус скрыть/«Готово»
-  // TODO 6: catch → статус «Не удалось загрузить расписание», retry.hidden = false
+  statusEl.textContent = 'Загрузка…';
+  retryEl.hidden = true;
+  appEl.innerHTML = '';
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+
+    const hasLessons = data.days.some(function (day) { return day.lessons.length > 0; });
+    if (!hasLessons)
+      statusEl.textContent = 'Пар нет';
+    else {
+      const monday = data.days[0];
+      appEl.innerHTML = '<h2 class="day-title">' + monday.weekday + '</h2>' + monday.lessons.map(cardHtml).join('');
+      statusEl.textContent = 'Готово';
+    }
+  }
+  catch (e) {
+    statusEl.textContent = 'Не удалось загрузить расписание';
+    retryEl.hidden = false;
+  }
 }
 
-/* Повтор — последний адрес (готово) */
 retryEl.addEventListener('click', function () { loadSchedule(lastUrl); });
-
-/* Автозагрузка при открытии (готово) */
 loadSchedule(DATA_URL);

@@ -1,28 +1,102 @@
-/* Шаг 05 · дни, избранное, таймер. Контракт — в README.md.
- * Перенеси сюда свой renderDay из шага 4 (данные SCHEDULE уже подключены в index.html). */
+const FAV_KEY = 'kitis-de:fav';
+const GROUP = 'ИСр24-1';
+const dayBtns = document.querySelectorAll('.day-btn');
+const favBtn = document.getElementById('fav-btn');
+const timerE = document.getElementById('timer');
+const isNow = new URLSearchParams(location.search).get('now');
+const ofs = isNow ? new Date(isNow) - new Date() : 0;
+let shownDay = 0;
 
-var FAV_KEY = 'kitis-de:fav';
-var GROUP = 'ИСр24-1';
+function getNow() {
+  return new Date(Date.now() + ofs);
+}
 
-// TODO 1: renderDay(dayIndex) — из шага 4 (.lesson-card, .lesson-num = badge, «Дистант», «Пар нет»).
+function cardHtml(lesson) {
+  const room = lesson.room === null ? 'Дистант' : 'ауд. ' + lesson.room;
 
-// TODO 2: selectDay(i): снять .active со всех .day-btn, поставить нужной, вызвать renderDay(i).
+  return '<div class="lesson-card" style="--subject-color:' + lesson.color + '">' +
+    '<span class="lesson-num">' + lesson.badge + '</span>' +
+    '<div>' +
+      '<div class="lesson-subject">' + lesson.subject + '</div>' +
+      '<div class="lesson-meta">' + lesson.start + '–' + lesson.end + ' · ' + lesson.teacher + ' · ' + room + '</div>' +
+    '</div>' +
+  '</div>';
+}
 
-// TODO 3: клики по .day-btn: querySelectorAll + forEach + addEventListener('click', …).
-//         Номер дня бери из btn.dataset.day (это строка → Number(...)).
+function renderDay(dayIndex) {
+  const app = document.getElementById('app');
+  const day = SCHEDULE.days[dayIndex];
 
-// TODO 4: избранное:
-//   клик по #fav-btn: если localStorage[FAV_KEY] === GROUP → removeItem, иначе setItem(FAV_KEY, GROUP);
-//   обнови aria-pressed и текст кнопки («★ В избранном» / «☆ В избранное»);
-//   при загрузке восстанови состояние из localStorage.
+  if (!day)
+    app.innerHTML = '<p class="empty">Пар нет</p>';
+  else {
+    const title = '<h2 class="day-title">' + day.weekday + '</h2>';
+    app.innerHTML = title + (day.lessons.length ? day.lessons.map(cardHtml).join('') : '<p class="empty">Пар нет</p>');
+  }
+}
 
-// TODO 5: время:
-//   getNow(): ?now=YYYY-MM-DDTHH:MM из адреса → new Date(строка), иначе new Date();
-//   при загрузке с ?now: открой день, чья date совпадает с датой now (сравнивай локальные
-//   год-месяц-день, не toISOString — часовой пояс сдвинет дату);
-//   tick(): сними .current со всех карточек; найди пару, где start <= сейчас < end
-//   (переведи «ЧЧ:ММ» в минуты: h*60+m); повесь .current на её карточку;
-//   #timer = 'До конца пары: ' + Math.ceil((конец - сейчас) / 60000) + ' мин';
-//   setInterval(tick, 1000).
+function selectDay(i) {
+  shownDay = i;
+  dayBtns.forEach(function (btn) { btn.classList.toggle('active', Number(btn.dataset.day) === i); });
+  renderDay(i);
+  tick();
+}
 
-// TODO 6: старт: без ?now — selectDay(0); с ?now — день из now. Восстанови избранное. Запусти tick.
+function dateString(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return date.getFullYear() + '-' + month + '-' + day;
+}
+
+function timeOn(date, text) {
+  const parts = text.split(':');
+  const result = new Date(date);
+  result.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
+  return result;
+}
+
+function tick() {
+  const now = getNow();
+  const day = SCHEDULE.days[shownDay];
+  const cards = document.querySelectorAll('.lesson-card');
+
+  timerE.textContent = '';
+  cards.forEach(function (card) { card.classList.remove('current'); });
+
+  if (day.date !== dateString(now)) return;
+
+  day.lessons.forEach(function (lesson, i) {
+    const start = timeOn(now, lesson.start);
+    const end = timeOn(now, lesson.end);
+
+    if (start <= now && now < end) {
+      cards[i].classList.add('current');
+      timerE.textContent = 'До конца пары: ' + Math.ceil((end - now) / 60000) + ' мин';
+    }
+  });
+}
+
+function showFavorite() {
+  const isFav = localStorage.getItem(FAV_KEY) === GROUP;
+  favBtn.setAttribute('aria-pressed', String(isFav));
+  favBtn.textContent = isFav ? '★ В избранном' : '☆ В избранное';
+}
+
+dayBtns.forEach(function (btn) {
+  btn.addEventListener('click', function () { selectDay(Number(btn.dataset.day)); });
+});
+
+favBtn.addEventListener('click', function () {
+  localStorage.getItem(FAV_KEY) === GROUP ? localStorage.removeItem(FAV_KEY) : localStorage.setItem(FAV_KEY, GROUP);
+  showFavorite();
+});
+
+let startDay = 0;
+if (isNow) {
+  let found = SCHEDULE.days.findIndex(function (day) { return day.date === dateString(getNow()); });
+  if (found >= 0) startDay = found;
+}
+
+showFavorite();
+selectDay(startDay);
+setInterval(tick, 1000);

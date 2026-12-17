@@ -1,12 +1,12 @@
-/* Шаг 06 · регистрация и вход. Контракт и правила — в README.md.
- * Помощники готовы, обработчики подключены — твоя работа: маска, валидация, хранилище. */
+const USERS_KEY = 'kitis-de:users';
+const SESSION_KEY = 'kitis-de:session';
+const FIO_RE = /^[А-ЯЁа-яё]+(-[А-ЯЁа-яё]+)*( [А-ЯЁа-яё]+(-[А-ЯЁа-яё]+)*){1,2}$/;
+const PHONE_RE = /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PASS_RE = /^(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d).{8,}$/;
 
-var USERS_KEY = 'kitis-de:users';
-var SESSION_KEY = 'kitis-de:session';
-
-/* --- готовые помощники --- */
 function showError(name, msg) {
-  var el = document.querySelector('[data-error-for="' + name + '"]');
+  const el = document.querySelector('[data-error-for="' + name + '"]');
   if (el) el.textContent = msg;
 }
 function clearErrors(form) {
@@ -19,35 +19,84 @@ function saveUsers(list) {
   localStorage.setItem(USERS_KEY, JSON.stringify(list));
 }
 
-/* TODO 1 · маска телефона (input):
- * оставь только цифры (value.replace(/\D/g, '')), ведущие 7/8 отбрось,
- * собери '+7(' + первые3 + ')-' + следующие3 + '-' + следующие2 + '-' + последние2
- * по мере ввода (недостающие куски просто не добавляй). */
+function findUser(email) {
+  return getUsers().find(function (u) { return u.email.toLowerCase() === email.toLowerCase(); });
+}
+
 document.getElementById('phone').addEventListener('input', function () {
-  // this.value = …
+  const v = this.value;
+  const rest = /^(\+7|7|8)/.test(v) ? v.replace(/^(\+7|7|8)/, '') : v;
+  const d = rest.replace(/\D/g, '').slice(0, 10);
+
+  if (!d)
+    this.value = (v === '7' || v === '8') ? '+7(' : '';
+  else {
+    let result = '+7(' + d.slice(0, 3);
+    if (d.length > 3) result += ')-' + d.slice(3, 6);
+    if (d.length > 6) result += '-' + d.slice(6, 8);
+    if (d.length > 8) result += '-' + d.slice(8, 10);
+    this.value = result;
+  }
 });
 
-/* TODO 2 · регистрация:
- * - проверь ФИО (кириллица, 2–3 слова), телефон (полная маска), email, пароль (≥8, буквы+цифры),
- *   совпадение паролей; каждую ошибку — showError('имяполя', 'понятный текст');
- * - проверь, что email не занят (getUsers);
- * - если ошибок нет: добавь {fio, phone, email, password} в getUsers → saveUsers,
- *   покажи #reg-success («Готово! Теперь войди»), очисти форму.
- * Учебный прототип: пароль открыто. На шаге 9 узнаем, почему на сервере так нельзя. */
 document.getElementById('reg-form').addEventListener('submit', function (e) {
   e.preventDefault();
   clearErrors(this);
-  document.getElementById('reg-success').textContent = '';
-  // …
+
+  const success = document.getElementById('reg-success');
+  success.textContent = '';
+
+  const fio = document.getElementById('fio').value.trim();
+  const phone = document.getElementById('phone').value;
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const password2 = document.getElementById('password2').value;
+  let valid = true;
+
+  function fail(name, msg) {
+    showError(name, msg);
+    valid = false;
+  }
+
+  if (!FIO_RE.test(fio)) fail('fio', 'Введите 2–3 слова русскими буквами');
+
+  if (!PHONE_RE.test(phone)) fail('phone', 'Введите номер полностью: +7(XXX)-XXX-XX-XX');
+
+  if (!EMAIL_RE.test(email))
+    fail('email', 'Введите e-mail вида you@example.com');
+  else if(findUser(email))
+    fail('email', 'Этот e-mail уже занят');
+
+  if (!PASS_RE.test(password)) fail('password', 'Не короче 8 символов, нужны буквы и цифры');
+
+  if (password2 !== password) fail('password2', 'Пароли не совпадают');
+
+  if (valid) {
+    const users = getUsers();
+    users.push({ fio: fio, phone: phone, email: email, password: password });
+    saveUsers(users);
+    this.reset();
+    success.textContent = 'Готово! Теперь войди';
+  }
 });
 
-/* TODO 3 · вход:
- * - очисти #login-error;
- * - найди пользователя по email (getUsers), сверь пароль;
- * - неудача (нет email ИЛИ не тот пароль) → #login-error = 'Неверный e-mail или пароль' (одинаковая!);
- * - успех → localStorage[SESSION_KEY] = JSON.stringify({email: …}), сообщение об успехе. */
 document.getElementById('login-form').addEventListener('submit', function (e) {
   e.preventDefault();
-  document.getElementById('login-error').textContent = '';
-  // …
+
+  const message = document.getElementById('login-error');
+  message.className = 'field-error';
+  message.textContent = '';
+
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const user = findUser(email);
+
+  if (!user || user.password !== password)
+    message.textContent = 'Неверный e-mail или пароль';
+  else {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email }));
+    message.className = 'success';
+    message.textContent = 'Вход выполнен';
+    this.reset();
+  }
 });

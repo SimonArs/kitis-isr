@@ -10,3 +10,6 @@ h1 { font-size: 24px; }
 .lesson-subject { font-weight: 600; }
 .lesson-meta { color: #5B6270; font-size: 13.5px; }
 .empty { color: #5B6270; padding: 16px; }
+
+.lesson-card { border-left-color: var(--subject-color); }
+.lesson-num { color: var(--subject-color); }

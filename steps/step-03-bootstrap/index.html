@@ -4,48 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Шаг 3 · Неделя на Bootstrap</title>
-<!-- TODO 1: скачай bootstrap.min.css в vendor/ и подключи ЛОКАЛЬНО:
-<link rel="stylesheet" href="vendor/bootstrap.min.css"> -->
-<!-- TODO 2: скопируй свой style.css из шага 2 и подключи ПОСЛЕ bootstrap:
-<link rel="stylesheet" href="style.css"> -->
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- TODO 3: шапка
 <nav class="navbar navbar-dark bg-dark">
-  <div class="container-fluid">
-    <span class="navbar-brand">КИТиС · Расписание</span>
-  </div>
-</nav> -->
-
-<!-- TODO 4: навигация дней (пока статичные ссылки)
-<ul class="nav nav-pills">
-  <li class="nav-item"><a class="nav-link active" href="#">Пн</a></li>
-  … Вт–Сб …
-</ul> -->
-
+<div class="container-fluid">
+<span class="navbar-brand">КИТиС · Расписание</span>
+</div>
+</nav>
 <main class="container">
-  <h1 class="my-3">ИСр24-1 · 16–22 ноября 2026</h1>
-
-  <!-- TODO 5: сетка недели
-  <div class="row g-3">
-    <div class="col-12 col-md-6 col-xl-4 day-card">
-      <h2>Понедельник, 16 ноября</h2>
-      …карточки .lesson-card из шага 2 (Пн: «К» + 2 пары графдизайна)…
-    </div>
-    …ещё 5 колонок Вт–Сб, данные — таблица в README…
-  </div> -->
-
-  <!-- TODO 6: таблица звонков
-  <table class="table">
-    <thead><tr><th>Пара</th><th>Начало</th><th>Конец</th></tr></thead>
-    <tbody>…6 строк…</tbody>
-  </table> -->
+<h1 class="h3 my-3">ИСр24-1 · 16–22 ноября 2026</h1>
+<ul class="nav nav-pills mb-3">
+<li class="nav-item"><a class="nav-link active" href="#mon">Пн</a></li>
+<li class="nav-item"><a class="nav-link" href="#tue">Вт</a></li>
+<li class="nav-item"><a class="nav-link" href="#wed">Ср</a></li>
+<li class="nav-item"><a class="nav-link" href="#thu">Чт</a></li>
+<li class="nav-item"><a class="nav-link" href="#fri">Пт</a></li>
+<li class="nav-item"><a class="nav-link" href="#sat">Сб</a></li>
+</ul>
+<div class="row g-3">
+<section class="col-12 col-md-6 col-xl-4 day-card" id="mon">
+<h2>Понедельник, 16 ноября</h2>
+<div class="lessons">
+<div class="lesson-card subject-curator">
+<span class="lesson-num">К</span>
+<div class="lesson-body">
+<div class="lesson-subject">Разговоры о важном</div>
+<div class="lesson-meta"><time>08:30</time>–<time>09:00</time> · Шевченко П.С. · ауд. 203</div>
+</div>
+</div>
+<div class="lesson-card subject-design">
+<span class="lesson-num">1</span>
+<div class="lesson-body">
+<div class="lesson-subject">Графический дизайн и мультимедиа</div>
+<div class="lesson-meta"><time>09:10</time>–<time>10:30</time> · Морылёв К.С. · ауд. 403</div>
+</div>
+</div>
+<div class="lesson-card subject-design">
+<span class="lesson-num">2</span>
+<div class="lesson-body">
+<div class="lesson-subject">Графический дизайн и мультимедиа</div>
+<div class="lesson-meta"><time>10:40</time>–<time>12:00</time> · Морылёв К.С. · ауд. 403</div>
+</div>
+</div>
+</div>
+</section>
+<section class="col-12 col-md-6 col-xl-4 day-card" id="tue">
+<h2>Вторник, 17 ноября</h2>
+<div class="lessons">
+<div class="lesson-card subject-safety">
+<span class="lesson-num">1</span>
+<div class="lesson-body">
+<div class="lesson-subject">Безопасность жизнедеятельности</div>
+<div class="lesson-meta"><time>08:30</time>–<time>10:00</time> · Котельников А.М. · ауд. 201</div>
+</div>
+</div>
+<div class="lesson-card subject-safety">
+<span class="lesson-num">2</span>
+<div class="lesson-body">
+<div class="lesson-subject">Безопасность жизнедеятельности</div>
+<div class="lesson-meta"><time>10:10</time>–<time>11:40</time> · Котельников А.М. · ауд. 201</div>
+</div>
+</div>
+</div>
+</section>
+<section class="col-12 col-md-6 col-xl-4 day-card" id="wed">
+<h2>Среда, 18 ноября</h2>
+<div class="lessons">
+<div class="lesson-card subject-design">
+<span class="lesson-num">1</span>
+<div class="lesson-body">
+<div class="lesson-subject">Графический дизайн и мультимедиа</div>
+<div class="lesson-meta"><time>08:30</time>–<time>10:00</time> · Морылёв К.С. · ауд. 403</div>
+</div>
+</div>
+<div class="lesson-card subject-economy">
+<span class="lesson-num">2</span>
+<div class="lesson-body">
+<div class="lesson-subject">Экономика отрасли</div>
+<div class="lesson-meta"><time>10:10</time>–<time>11:40</time> · Брускина Н.И. · ауд. 109м</div>
+</div>
+</div>
+<div class="lesson-card subject-sport">
+<span class="lesson-num">3</span>
+<div class="lesson-body">
+<div class="lesson-subject">Физическая культура</div>
+<div class="lesson-meta"><time>12:10</time>–<time>13:40</time> · Чертищев В.А. · Сп. зал 3</div>
+</div>
+</div>
+</div>
+</section>
+<section class="col-12 col-md-6 col-xl-4 day-card" id="thu">
+<h2>Четверг, 19 ноября</h2>
+<div class="lessons">
+<div class="lesson-card subject-web">
+<span class="lesson-num">1</span>
+<div class="lesson-body">
+<div class="lesson-subject">Проектирование и разработка веб-приложений</div>
+<div class="lesson-meta"><time>08:30</time>–<time>10:00</time> · Громов Р.И. · Дистант</div>
+</div>
+</div>
+<div class="lesson-card subject-web">
+<span class="lesson-num">2</span>
+<div class="lesson-body">
+<div class="lesson-subject">Проектирование и разработка веб-приложений</div>
+<div class="lesson-meta"><time>10:10</time>–<time>11:40</time> · Громов Р.И. · Дистант</div>
+</div>
+</div>
+<div class="lesson-card subject-web">
+<span class="lesson-num">3</span>
+<div class="lesson-body">
+<div class="lesson-subject">Проектирование и разработка веб-приложений</div>
+<div class="lesson-meta"><time>12:10</time>–<time>13:40</time> · Громов Р.И. · Дистант</div>
+</div>
+</div>
+<div class="lesson-card subject-english">
+<span class="lesson-num">4</span>
+<div class="lesson-body">
+<div class="lesson-subject">Иностранный язык в профессиональной деятельности</div>
+<div class="lesson-meta"><time>13:50</time>–<time>15:20</time> · Краснощекова В.В. · ауд. 112</div>
+</div>
+</div>
+</div>
+</section>
+<section class="col-12 col-md-6 col-xl-4 day-card" id="fri">
+<h2>Пятница, 20 ноября</h2>
+<div class="lessons">
+<div class="lesson-card subject-web">
+<span class="lesson-num">4</span>
+<div class="lesson-body">
+<div class="lesson-subject">Проектирование и разработка веб-приложений</div>
+<div class="lesson-meta"><time>13:50</time>–<time>15:20</time> · Громов Р.И. · Дистант</div>
+</div>
+</div>
+<div class="lesson-card subject-web">
+<span class="lesson-num">5</span>
+<div class="lesson-body">
+<div class="lesson-subject">Проектирование и разработка веб-приложений</div>
+<div class="lesson-meta"><time>15:30</time>–<time>17:00</time> · Громов Р.И. · Дистант</div>
+</div>
+</div>
+<div class="lesson-card subject-web">
+<span class="lesson-num">6</span>
+<div class="lesson-body">
+<div class="lesson-subject">Проектирование и разработка веб-приложений</div>
+<div class="lesson-meta"><time>17:10</time>–<time>18:40</time> · Громов Р.И. · Дистант</div>
+</div>
+</div>
+</div>
+</section>
+<section class="col-12 col-md-6 col-xl-4 day-card" id="sat">
+<h2>Суббота, 21 ноября</h2>
+<div class="lessons">
+<div class="lesson-card subject-practice">
+<span class="lesson-num">1</span>
+<div class="lesson-body">
+<div class="lesson-subject">Учебная практика 08</div>
+<div class="lesson-meta"><time>08:30</time>–<time>10:00</time> · Морылёв К.С. · ауд. 403</div>
+</div>
+</div>
+<div class="lesson-card subject-practice">
+<span class="lesson-num">2</span>
+<div class="lesson-body">
+<div class="lesson-subject">Учебная практика 08</div>
+<div class="lesson-meta"><time>10:10</time>–<time>11:40</time> · Морылёв К.С. · ауд. 403</div>
+</div>
+</div>
+<div class="lesson-card subject-practice">
+<span class="lesson-num">3</span>
+<div class="lesson-body">
+<div class="lesson-subject">Учебная практика 08</div>
+<div class="lesson-meta"><time>12:10</time>–<time>13:40</time> · Морылёв К.С. · ауд. 403</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<h2 class="h4 mt-4">Расписание звонков</h2>
+<div class="table-responsive">
+<table class="table table-sm bg-white">
+<thead>
+<tr><th scope="col">Пара</th><th scope="col">Понедельник</th><th scope="col">Вторник–суббота</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">К</th><td>08:30–09:00</td><td>—</td></tr>
+<tr><th scope="row">1</th><td>09:10–10:30</td><td>08:30–10:00</td></tr>
+<tr><th scope="row">2</th><td>10:40–12:00</td><td>10:10–11:40</td></tr>
+<tr><th scope="row">3</th><td>12:20–13:40</td><td>12:10–13:40</td></tr>
+<tr><th scope="row">4</th><td>13:50–15:10</td><td>13:50–15:20</td></tr>
+<tr><th scope="row">5</th><td>16:00–17:20</td><td>15:30–17:00</td></tr>
+<tr><th scope="row">6</th><td>17:30–18:50</td><td>17:10–18:40</td></tr>
+</tbody>
+</table>
+</div>
 </main>
-
 <footer class="container py-4">
-  <p class="text-secondary">Учебная работа · данные расписания КИТиС</p>
+<p class="text-secondary">Учебная работа · данные расписания КИТиС</p>
 </footer>
-
 </body>
 </html>
