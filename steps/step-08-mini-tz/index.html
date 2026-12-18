@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бронирование аудитории</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Бронирование аудитории</h1>
+
+<div id="auth" hidden>
+  <section>
+    <h2>Вход</h2>
+    <form id="login-form" novalidate>
+      <label>E-mail <input name="email" type="email"></label>
+      <label>Пароль <input name="password" type="password"></label>
+      <button>Войти</button>
+      <p class="err" id="login-error"></p>
+    </form>
+  </section>
+  <section>
+    <h2>Регистрация</h2>
+    <form id="reg-form" novalidate>
+      <label>ФИО <input name="fio"></label><span class="err" data-for="fio"></span>
+      <label>Телефон <input name="phone" type="tel" placeholder="+7(___)___-__-__"></label><span class="err" data-for="phone"></span>
+      <label>E-mail <input name="email" type="email"></label><span class="err" data-for="email"></span>
+      <label>Пароль <input name="password" type="password"></label><span class="err" data-for="password"></span>
+      <label>Повтори пароль <input name="password2" type="password"></label><span class="err" data-for="password2"></span>
+      <button>Зарегистрироваться</button>
+      <p class="ok" id="reg-success"></p>
+    </form>
+  </section>
+</div>
+
+<div id="cabinet" hidden>
+  <p><span id="who"></span> <button type="button" id="logout">Выйти</button></p>
+  <section id="new-booking">
+    <h2>Новая заявка</h2>
+    <form id="booking-form" novalidate>
+      <label>Аудитория
+        <select name="room"><option value="">—</option><option>104</option><option>105</option><option>201</option><option>403</option><option>109м</option></select>
+      </label>
+      <label>Дата <input name="date" type="date"></label>
+      <label>Пара
+        <select name="pair"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </label>
+      <label>Цель <input name="purpose" maxlength="255"></label>
+      <button>Отправить заявку</button>
+      <p class="err" id="booking-error"></p>
+    </form>
+  </section>
+  <h2 id="list-title"></h2>
+  <p class="err" id="admin-error"></p>
+  <div id="list"></div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

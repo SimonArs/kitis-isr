@@ -11,19 +11,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password  = $_POST['password'] ?? '';
     $password2 = $_POST['password2'] ?? '';
 
-    // TODO 1 · валидация (правила шага 6):
-    //   ФИО — кириллица, 2–3 слова; телефон — +7(XXX)-XXX-XX-XX; email — формат;
-    //   пароль — ≥8, буквы и цифры; password2 совпадает.
-    //   Ошибки складывай в $errors['fio'], $errors['email'] и т.д.
+    $word = '[А-ЯЁа-яё]+(-[А-ЯЁа-яё]+)*';
+    if (!preg_match("/^$word( $word){1,2}$/u", $fio) || !preg_match('/^.{1,190}$/u', $fio)) $errors['fio'] = 'Введите 2–3 слова русскими буквами';
+    if (!preg_match('/^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/', $phone)) $errors['phone'] = 'Формат: +7(XXX)-XXX-XX-XX';
+    if (!preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/', $email) || strlen($email) > 190) $errors['email'] = 'Неверный формат e-mail';
+    if (!preg_match('/^(?=.*\p{L})(?=.*\d).{8,}$/u', $password)) $errors['password'] = 'Не короче 8 символов, буквы и цифры';
+    if ($password !== $password2) $errors['password2'] = 'Пароли не совпадают';
 
-    // TODO 2 · email не занят?
-    //   $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
-    //   $stmt->execute([$email]); if ($stmt->fetch()) $errors['email'] = 'Этот e-mail уже зарегистрирован';
+    if (!isset($errors['email'])) {
+        $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
+        $stmt->execute([$email]);
+        if ($stmt->fetch()) $errors['email'] = 'Этот e-mail уже зарегистрирован';
+    }
 
-    // TODO 3 · если ошибок нет:
-    //   $hash = password_hash($password, PASSWORD_DEFAULT);
-    //   INSERT INTO users (fio, phone, email, password_hash) VALUES (?, ?, ?, ?) — prepare + execute!
-    //   header('Location: login.php'); exit;
+    if (!$errors) {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = $pdo->prepare('INSERT INTO users (fio, phone, email, password_hash) VALUES (?, ?, ?, ?)');
+        $stmt->execute([$fio, $phone, $email, $hash]);
+        header('Location: login.php');
+        exit;
+    }
 }
 ?>
 <!doctype html>
@@ -57,5 +64,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </form>
 <p><a href="login.php">Уже есть аккаунт? Войти</a></p>
 </main>
+<script>
+document.querySelector('[name="phone"]').addEventListener('input', function () {
+  let value = this.value;
+  const d = value.replace(/^(\+7|7|8)/, '').replace(/\D/g, '').slice(0, 10);
+
+  if (!d) {
+    this.value = (value === '7' || value === '8') ? '+7(' : '';
+    return;
+  }
+
+  let r = '+7(' + d.slice(0, 3);
+  if (d.length > 3) r += ')-' + d.slice(3, 6);
+  if (d.length > 6) r += '-' + d.slice(6, 8);
+  if (d.length > 8) r += '-' + d.slice(8);
+  this.value = r;
+});
+</script>
 </body>
 </html>
